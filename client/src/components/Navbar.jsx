@@ -6,8 +6,8 @@ import { useClerk, UserButton, useUser } from "@clerk/clerk-react";
 
 const Navbar = () => {
   const navigate = useNavigate();       // Hook to navigate programmatically
-  const { user } = useUser();
-  const { openSignIn } = useClerk();
+  const { user } = useUser();          // Hook to get the current user
+  const { openSignIn } = useClerk();     // Hook to open the sign-in modal
 
   return (
     <div className="fixed z-5 w-full backdrop-blur-2xl flex justify-between items-center py-3 px-4 sm:px-20 xl:px-32">
@@ -18,6 +18,7 @@ const Navbar = () => {
         onClick={() => navigate("/")}
       />
 
+
       {user ? (
         <UserButton />
       ) : (
@@ -25,6 +26,7 @@ const Navbar = () => {
           Get started <ArrowRight className="w-4 h-4" />
         </button>
       )}
+
     </div>
   );
 };
